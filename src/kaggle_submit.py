@@ -22,10 +22,9 @@ import time
 from pathlib import Path
 from typing import Any
 
-from src.evaluate import build_agent_from_config
 from src.agent import MathAgent
+from src.evaluate import build_agent_from_config
 from src.utils import ensure_dir, load_config, project_root
-
 
 PROBLEM_COLUMNS = ("problem", "question", "prompt", "text", "body")
 ID_COLUMNS = ("id", "ID", "problem_id", "row_id")

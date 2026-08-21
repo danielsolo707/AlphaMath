@@ -8,10 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.kaggle_experiment import run_kaggle_experiment
-
-
 def main() -> int:
+    from src.kaggle_experiment import run_kaggle_experiment
+
     parser = argparse.ArgumentParser(description="Run auditable ALPHA-MATH Kaggle experiment")
     parser.add_argument("--config", default="configs/kaggle.yaml")
     parser.add_argument("--model-path", default=None)

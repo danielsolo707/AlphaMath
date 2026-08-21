@@ -8,7 +8,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-
 PROBLEM_COLUMNS = ("problem", "question", "prompt", "text", "body")
 ANSWER_COLUMNS = ("answer", "gold", "target", "label", "prediction")
 ID_COLUMNS = ("id", "problem_id", "row_id")

@@ -13,15 +13,14 @@ import importlib
 import json
 import math
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
 import time
 import traceback
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Any
-
 
 FORBIDDEN_NODES = (ast.Import, ast.ImportFrom, ast.Global, ast.Nonlocal)
 FORBIDDEN_NAMES = {
@@ -101,9 +100,12 @@ def _validate_ast(tree: ast.AST) -> set[str]:
                 raise SecurityError(f"Disallowed name: {node.id}")
         if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
             raise SecurityError(f"Disallowed dunder attribute: {node.attr}")
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id in FORBIDDEN_NAMES:
-                raise SecurityError(f"Disallowed call: {node.func.id}")
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id in FORBIDDEN_NAMES
+        ):
+            raise SecurityError(f"Disallowed call: {node.func.id}")
     return referenced
 
 

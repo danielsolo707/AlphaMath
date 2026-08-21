@@ -144,9 +144,9 @@ def _looks_like_latex_or_prose(text: str) -> bool:
     if latex_hits >= 1:
         return True
     # Dollar-math heavy blobs without Python keywords.
-    if sample.count("$") >= 2 and not re.search(r"\b(print|import|def|for|while|if)\b", sample):
-        return True
-    return False
+    return sample.count("$") >= 2 and not re.search(
+        r"\b(print|import|def|for|while|if)\b", sample
+    )
 
 
 def extract_code_block(text: str) -> str | None:
@@ -170,10 +170,15 @@ def extract_code_block(text: str) -> str | None:
     fence_any = re.search(r"```[ \t]*\r?\n([\s\S]*?)```", text)
     if fence_any:
         code = sanitize_python_code(fence_any.group(1))
-        if code and not _looks_like_latex_or_prose(code):
-            # Require at least one python-ish token.
-            if re.search(r"\b(print|import|def|for|while|ANSWER)\b|^\s*[A-Za-z_][\w]*\s*=", code, re.M):
-                return code
+        # Require at least one python-ish token.
+        if (
+            code
+            and not _looks_like_latex_or_prose(code)
+            and re.search(
+                r"\b(print|import|def|for|while|ANSWER)\b|^\s*[A-Za-z_][\w]*\s*=", code, re.M
+            )
+        ):
+            return code
     # Same-line fence: ```python code```
     fence_inline = re.search(r"```(?:python)?[ \t]+([\s\S]*?)```", text, re.IGNORECASE)
     if fence_inline:

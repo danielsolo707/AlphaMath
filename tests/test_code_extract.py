@@ -1,5 +1,7 @@
-﻿from src.prompts import extract_code_block
-import unittest
+﻿import unittest
+
+from src.prompts import extract_code_block
+
 
 class CodeExtractTests(unittest.TestCase):
     def test_preserves_relative_indent(self):

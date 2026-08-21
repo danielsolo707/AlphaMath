@@ -146,6 +146,7 @@ def print_preflight(report: dict[str, Any]) -> None:
 
 def main() -> int:
     import argparse
+
     from src.utils import load_config
 
     parser = argparse.ArgumentParser(description="Validate ALPHA-MATH runtime")

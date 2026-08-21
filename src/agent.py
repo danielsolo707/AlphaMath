@@ -9,9 +9,9 @@ Behavior mirrors the published Kaggle kernel (danielsolo1770/alpha-math):
 
 from __future__ import annotations
 
+import time
 from collections import Counter
 from dataclasses import dataclass, field
-import time
 from typing import Any
 
 from src.llm import BaseLLM, LLMResponse

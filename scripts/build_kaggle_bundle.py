@@ -5,12 +5,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
-
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "kaggle" / "AlphaMath_Kaggle_Bundle.zip"

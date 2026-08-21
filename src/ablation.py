@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 import csv
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +12,6 @@ from src.evaluate import build_agent_from_config, evaluate
 from src.llm import BaseLLM
 from src.reporting import write_evaluation_artifacts
 from src.utils import ensure_dir
-
 
 VARIANTS = (
     ("tool_pass1", {"max_corrections": 0, "majority_vote_k": 1, "early_stop_majority": False}),

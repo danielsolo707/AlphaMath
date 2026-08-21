@@ -9,7 +9,6 @@
 | [`TRAINING.md`](./TRAINING.md) | Inference / optional training notes |
 | [`BENCHMARKING.md`](./BENCHMARKING.md) | How to claim numbers honestly |
 | [`ROADMAP.md`](./ROADMAP.md) | Next evidence steps |
-| [`interview/`](./interview/) | Local interview prep (gitignored) |
 
 Public project story: root [`../README.md`](../README.md).  
 Frozen runs: [`../results/kaggle_runs/`](../results/kaggle_runs/)

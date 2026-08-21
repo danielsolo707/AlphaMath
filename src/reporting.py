@@ -17,7 +17,6 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from src.utils import ensure_dir
 
-
 PACKAGE_NAMES = (
     "torch",
     "transformers",
